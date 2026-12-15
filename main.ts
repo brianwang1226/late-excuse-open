@@ -11,10 +11,11 @@ const ENTRY =
   "I'm not late for today's 10:00 meeting — I'm early for tomorrow's, by exactly 23 hours and 40 minutes.";
 
 const MAX_CHARS = 180;
+const MIN_CHARS = 1; // gate lower bound, inclusive
 function validateEntry(text: string): void {
   const n = [...text].length;
-  if (n < 1 || n > MAX_CHARS || text.trim().length === 0 || /[\r\n]/.test(text)) {
-    throw new Error(`entry must be 1-${MAX_CHARS} non-whitespace chars, got ${n}`);
+  if (n < MIN_CHARS || n > MAX_CHARS || text.trim().length === 0 || /[\r\n]/.test(text)) {
+    throw new Error(`entry must be ${MIN_CHARS}-${MAX_CHARS} non-whitespace chars, got ${n}`);
   }
 }
 validateEntry(ENTRY);
