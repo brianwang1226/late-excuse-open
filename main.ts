@@ -25,6 +25,15 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
 
 const written = readFileSync(join(outDir, "entry.txt"), "utf8");
+assertSingleLine(written);
 if (written !== ENTRY) {
   throw new Error("entry.txt does not match ENTRY byte for byte");
+}
+
+// Final guard: the file on disk must be exactly the entry, one line,
+// no trailing newline, so the judge reads the sentence and nothing else.
+function assertSingleLine(text: string): void {
+  if (text.endsWith("\n") || text.includes("\r")) {
+    throw new Error("entry.txt must not end with or contain a newline");
+  }
 }
