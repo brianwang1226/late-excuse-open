@@ -13,7 +13,7 @@ const ENTRY =
 const MAX_CHARS = 180;
 function validateEntry(text: string): void {
   const n = [...text].length;
-  if (n < 1 || n > MAX_CHARS || text.trim().length === 0) {
+  if (n < 1 || n > MAX_CHARS || text.trim().length === 0 || /[\r\n]/.test(text)) {
     throw new Error(`entry must be 1-${MAX_CHARS} non-whitespace chars, got ${n}`);
   }
 }
