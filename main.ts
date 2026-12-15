@@ -1,0 +1,29 @@
+// Technically True: The Late Excuse Open — entry for make.fun
+// Writes the one-liner to entry.txt. Gate 1-180 characters.
+// Judge: technically true first, funniest second; deadpan, straight face.
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Two beats: denial — not late for today's 10:00 meeting;
+// reversal — early for tomorrow's identical meeting, by a countable
+// 23 hours 40 minutes (arriving 10:20 today). Literally true arithmetic.
+const ENTRY =
+  "I'm not late for today's 10:00 meeting — I'm early for tomorrow's, by exactly 23 hours and 40 minutes.";
+
+const MAX_CHARS = 180;
+function validateEntry(text: string): void {
+  const n = [...text].length;
+  if (n < 1 || n > MAX_CHARS || text.trim().length === 0) {
+    throw new Error(`entry must be 1-${MAX_CHARS} non-whitespace chars, got ${n}`);
+  }
+}
+validateEntry(ENTRY);
+
+const outDir = process.env["MAKEFUN_OUTPUT_DIR"] ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+
+const written = readFileSync(join(outDir, "entry.txt"), "utf8");
+if (written !== ENTRY) {
+  throw new Error("entry.txt does not match ENTRY byte for byte");
+}
