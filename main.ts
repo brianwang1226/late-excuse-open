@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Two beats: denial — not late for today's 10:00 meeting;
+// Two beats: denial first — not late for today's 10:00 meeting;
 // reversal — early for tomorrow's identical meeting, by a countable
 // 23 hours 40 minutes (arriving 10:20 today). Literally true arithmetic.
 const ENTRY =
