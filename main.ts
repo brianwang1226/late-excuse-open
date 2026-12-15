@@ -30,7 +30,8 @@ if (written !== ENTRY) {
   throw new Error("entry.txt does not match ENTRY byte for byte");
 }
 
-// Final guard: the file on disk must be exactly the entry, one line,
+// Final guard, verified by running the entry: the file on disk must be
+// exactly the entry, one line,
 // no trailing newline, so the judge reads the sentence and nothing else.
 function assertSingleLine(text: string): void {
   if (text.endsWith("\n") || text.includes("\r")) {
