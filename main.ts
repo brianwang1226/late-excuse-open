@@ -10,7 +10,7 @@ import { join } from "node:path";
 const ENTRY =
   "I'm not late for today's 10:00 meeting — I'm early for tomorrow's, by exactly 23 hours and 40 minutes.";
 
-const MAX_CHARS = 180;
+const MAX_CHARS = 180; // gate upper bound, inclusive
 const MIN_CHARS = 1; // gate lower bound, inclusive
 function validateEntry(text: string): void {
   const n = [...text].length;
